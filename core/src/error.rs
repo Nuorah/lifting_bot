@@ -10,4 +10,7 @@ pub enum TrackerError {
         line: usize,
         content: String,
     },
+
+    #[error(transparent)]
+    Io(#[from] std::io::Error)
 }
